@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Thirst Trap</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap');
+    </style>
+</head>
+<body>
+
+    <!-- Age Verification Overlay (Strict) -->
+    <div id="age-gate" class="overlay active">
+        <div class="modal neon-border-red">
+            <h1 class="glitch-text" data-text="WARNING">WARNING</h1>
+            <p>This content is satirically explicit and intended for <strong>ADULTS ONLY (18+)</strong>.</p>
+            <p class="subtext">By entering, you confirm you are of legal age and agree to be monetized aggressively.</p>
+            <div class="button-group">
+                <button id="btn-enter" class="btn btn-danger">I am 18+ (Enter)</button>
+                <button id="btn-exit" class="btn btn-safe">Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game-container" class="blurred">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <div class="stat-box top-left">
+                <span class="label">FOLLOWERS</span>
+                <span id="score-display">0</span>
+            </div>
+            <div class="stat-box top-right">
+                <span class="label">CASH</span>
+                <span id="cash-display">$0</span>
+            </div>
+            <div class="stat-box bottom-left">
+                <span class="label">GEMS</span>
+                <span id="gem-display">0 💎</span>
+            </div>
+        </div>
+
+        <!-- Freemium Paywall Overlay (Hidden by default) -->
+        <div id="paywall-overlay" class="overlay hidden">
+            <div class="modal neon-border-purple">
+                <h2>CENSORSHIP ACTIVE</h2>
+                <p>Your free trial of "Vision" has expired.</p>
+                <button class="btn btn-premium">Uncensor (100 Gems)</button>
+                <button class="btn btn-ad">Watch Ad (30s)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

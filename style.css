@@ -1,0 +1,161 @@
+:root {
+    --neon-red: #ff0055;
+    --neon-purple: #bd00ff;
+    --neon-blue: #00d4ff;
+    --bg-dark: #0a0a12;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    font-family: 'Roboto Mono', monospace;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* --- Utilities --- */
+.hidden { display: none !important; }
+.active { display: flex !important; }
+
+/* --- Game Container --- */
+#game-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* Mobile-first vertical slice */
+    height: 100vh;
+    border-left: 1px solid #333;
+    border-right: 1px solid #333;
+    transition: filter 0.5s ease;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: radial-gradient(circle at bottom, #1a0b1a, #000);
+}
+
+/* --- The "Freemium" Blur Effect --- */
+.blurred #gameCanvas {
+    filter: blur(15px) contrast(1.2);
+}
+
+/* --- Overlays --- */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal {
+    background: var(--bg-dark);
+    padding: 2rem;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    max-width: 80%;
+}
+
+.neon-border-red { border: 2px solid var(--neon-red); box-shadow: 0 0 10px var(--neon-red); }
+.neon-border-purple { border: 2px solid var(--neon-purple); box-shadow: 0 0 10px var(--neon-purple); }
+
+/* --- Typography --- */
+h1, h2 {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.glitch-text {
+    color: var(--neon-red);
+    text-shadow: 2px 2px 0px #000;
+}
+
+.subtext {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 2rem;
+}
+
+/* --- Buttons --- */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+.btn-danger {
+    background: var(--neon-red);
+    color: white;
+    box-shadow: 0 0 10px var(--neon-red);
+}
+.btn-danger:hover { transform: scale(1.05); }
+
+.btn-safe {
+    background: transparent;
+    border: 1px solid #444;
+    color: #888;
+}
+
+.btn-premium {
+    background: var(--neon-purple);
+    color: white;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* --- HUD --- */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.stat-box {
+    position: absolute;
+    background: var(--glass-bg);
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+.label {
+    display: block;
+    font-size: 0.6rem;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+.top-left { top: 20px; left: 20px; }
+.top-right { top: 20px; right: 20px; text-align: right; }
+.bottom-left { bottom: 20px; left: 20px; }
